@@ -201,6 +201,13 @@ async function initAuthPage() {
   const tabSignup = document.getElementById('tabSignup');
   const signupForm = document.getElementById('signupForm');
 
+  let redirectingToDashboard = false;
+  function redirectToDashboardOnce() {
+    if (redirectingToDashboard) return;
+    redirectingToDashboard = true;
+    window.location.replace('dashboard.html');
+  }
+
   // If already logged in, redirect to dashboard
   if (firebaseCtx.configured) {
     modeBadge.textContent = 'Firebase Cloud Mode';
@@ -208,11 +215,8 @@ async function initAuthPage() {
     modeNotice.classList.add('hidden');
 
     firebaseCtx.fb.onAuthStateChanged(firebaseCtx.auth, (user) => {
-      if (user) {
-        // Do not interrupt mid-signup transaction
-        if (!window.__spendwiseSigningUp) {
-          window.location.replace('dashboard.html');
-        }
+      if (user && !window.__spendwiseSigningUp && !window.__spendwiseSigningIn) {
+        redirectToDashboardOnce();
       }
     });
   } else {
@@ -368,8 +372,9 @@ async function initAuthPage() {
 
     try {
       if (firebaseCtx.configured) {
+        window.__spendwiseSigningIn = true;
         await firebaseCtx.fb.signInWithEmailAndPassword(firebaseCtx.auth, email, password);
-        window.location.replace('dashboard.html');
+        redirectToDashboardOnce();
       } else {
         const users = getLocalUserDirectory();
         const found = users.find((u) => u.email.toLowerCase() === email);
@@ -378,12 +383,13 @@ async function initAuthPage() {
           throw new Error('Incorrect email or password for local profiles.');
         }
         localStorage.setItem(LOCAL_SESSION_KEY, found.uid);
-        window.location.replace('dashboard.html');
+        redirectToDashboardOnce();
       }
     } catch (err) {
+      window.__spendwiseSigningIn = false;
       showFeedback(friendlyAuthError(err), 'danger');
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<span>Login to Dashboard</span>';
+      submitBtn.innerHTML = '<span>Log in to dashboard</span>';
     }
   });
 
