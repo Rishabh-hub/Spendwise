@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+.env.*
+.vercel/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+serviceAccountKey*.json
+js/firebase-config.local.js

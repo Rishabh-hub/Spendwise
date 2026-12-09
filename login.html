@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in &amp; Sign up — SpendWise</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-showcase">
+      <div>
+        <a href="index.html" class="brand">
+          <img src="assets/icons/logo.svg" alt="SpendWise" />
+          <span>SpendWise</span>
+        </a>
+        <h1>Keep every semester rupee accounted for</h1>
+        <p style="color: var(--text-secondary); max-width: 420px;">
+          Track hostel expenses, stay within your monthly pocket-money limit, monitor your 100-point Budget Health Score, and export reports whenever you need them.
+        </p>
+      </div>
+
+      <div class="card" style="background: var(--bg-surface); border-color: var(--border-subtle);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <i data-lucide="shield-check" style="color: var(--accent-teal-light);"></i>
+          <span style="font-weight: 500;">Username &amp; data isolation</span>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+          In Firebase Cloud mode, usernames are normalized to lowercase and reserved inside a Firestore transaction so two students can never claim the same <code class="tabular-nums" style="color: var(--accent-teal-light);">@username</code>.
+        </p>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <a href="index.html" class="btn btn-ghost btn-sm" aria-label="Back to home">
+            <i data-lucide="arrow-left"></i> Home
+          </a>
+          <span id="authModeBadge" class="badge badge-muted">Checking mode</span>
+        </div>
+
+        <div id="modeNotice" class="alert alert-info hidden" style="margin-bottom: 16px;"></div>
+        <div id="authFeedback" class="alert hidden" style="margin-bottom: 16px;" role="alert"></div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+          <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Log in</button>
+          <button type="button" id="tabSignup" class="auth-tab" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email address</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="student@college.edu" autocomplete="email" required />
+            <span class="form-error" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              <span>Password</span>
+              <button type="button" id="openForgotBtn" class="btn-ghost btn-sm" style="height:auto; padding:0; font-size:0.75rem; color: var(--accent-teal-light);">
+                Forgot password
+              </button>
+            </label>
+            <div class="input-prefix-wrap">
+              <input type="password" id="loginPassword" class="form-control" style="padding-left: 12px; padding-right: 40px;" placeholder="Password" autocomplete="current-password" required />
+              <button type="button" class="input-action-btn toggle-pw" data-target="loginPassword" aria-label="Show or hide password">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+            <span class="form-error" id="loginPasswordError"></span>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            <span>Log in to dashboard</span>
+          </button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="hidden" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="signupName">Full name</label>
+            <input type="text" id="signupName" class="form-control" placeholder="Aarav Sharma" autocomplete="name" required />
+            <span class="form-error" id="signupNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupUsername">
+              <span>Unique username</span>
+              <span id="usernameStatusBadge" class="form-hint">3–20 chars (a-z, 0-9, _)</span>
+            </label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">@</span>
+              <input type="text" id="signupUsername" class="form-control" placeholder="aarav_sharma" autocomplete="username" maxlength="20" required />
+            </div>
+            <span class="form-error" id="signupUsernameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupEmail">Email address</label>
+            <input type="email" id="signupEmail" class="form-control" placeholder="aarav@college.edu" autocomplete="email" required />
+            <span class="form-error" id="signupEmailError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="signupPassword">Password</label>
+              <div class="input-prefix-wrap">
+                <input type="password" id="signupPassword" class="form-control" style="padding-left: 12px; padding-right: 36px;" placeholder="Min 6 chars" autocomplete="new-password" required />
+                <button type="button" class="input-action-btn toggle-pw" data-target="signupPassword" aria-label="Show or hide password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <span class="form-error" id="signupPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupConfirm">Confirm password</label>
+              <input type="password" id="signupConfirm" class="form-control" placeholder="Repeat password" autocomplete="new-password" required />
+              <span class="form-error" id="signupConfirmError"></span>
+            </div>
+          </div>
+
+          <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            <span>Create account</span>
+          </button>
+        </form>
+
+        <!-- Local Demo Mode Switcher -->
+        <section id="demoSection" class="demo-profiles-box hidden" aria-label="Local Demo Mode">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span style="font-size: 0.875rem; font-weight: 500;">Local demo profiles</span>
+            <span class="badge badge-muted">localStorage</span>
+          </div>
+          <p class="form-hint" style="margin-top: 4px;">
+            Firebase is not configured. Profiles persist locally in this browser; global username uniqueness requires Firebase.
+          </p>
+          <div id="demoProfileList" class="demo-profile-list"></div>
+          <button type="button" id="quickDemoBtn" class="btn btn-secondary btn-block" style="margin-top: 12px;">
+            <i data-lucide="play"></i>
+            Launch student demo (@aarav_demo)
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="forgotTitle">Reset password</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeForgotBtn" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="forgotForm">
+        <div class="modal-body">
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Enter your registered email address. In Firebase Cloud mode, a password reset link will be sent to your inbox.
+          </p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="forgotEmail">Email address</label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="student@college.edu" required />
+          </div>
+          <div id="forgotFeedback" class="alert hidden" style="margin-top: 16px;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelForgotBtn">Cancel</button>
+          <button type="submit" id="forgotSubmitBtn" class="btn btn-primary">Send reset link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

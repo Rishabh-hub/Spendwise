@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise — Smart Money Management for Students</title>
+  <meta name="description" content="SpendWise helps college students track daily expenses, control monthly budgets, build savings goals, and improve financial habits." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="landing-body">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="SpendWise Home">
+        <img src="assets/icons/logo.svg" alt="SpendWise" />
+        <span>SpendWise</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login-link">Log in</a>
+        <a href="login.html?mode=signup" class="btn btn-primary btn-sm">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Your money, your control</h1>
+          <p class="hero-desc">
+            SpendWise is a student expense ledger for pocket money, hostel bills, canteen meals, and semester goals. Track every rupee in Indian numbering, spot overspending before month-end, and review your monthly pace.
+          </p>
+          <div class="hero-cta">
+            <a href="login.html?mode=signup" class="btn btn-primary btn-lg">
+              Get started
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="login.html" class="btn btn-secondary btn-lg">
+              Try student demo
+            </a>
+          </div>
+          <div class="hero-meta-row">
+            <div class="hero-stat">
+              <strong>&#8377; en-IN format</strong>
+              <span>Rupee &amp; lakh grouping</span>
+            </div>
+            <div class="hero-stat">
+              <strong>0–100 score</strong>
+              <span>Budget health formula</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Cloud &amp; local</strong>
+              <span>Firebase or browser storage</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Preview -->
+        <div class="preview-shell" aria-label="SpendWise Dashboard Preview">
+          <div class="preview-topbar">
+            <span class="preview-period">SpendWise · Ledger preview</span>
+            <span class="preview-period">December 2026</span>
+          </div>
+
+          <div class="preview-kpis">
+            <div class="preview-kpi">
+              <small>Monthly budget</small>
+              <strong>&#8377;8,000</strong>
+            </div>
+            <div class="preview-kpi">
+              <small>Total spent</small>
+              <strong style="color: var(--accent-teal-light);">&#8377;2,300</strong>
+            </div>
+            <div class="preview-kpi">
+              <small>Remaining</small>
+              <strong>&#8377;5,700</strong>
+            </div>
+          </div>
+
+          <div class="preview-bars">
+            <div class="preview-bar-row">
+              <div class="preview-bar-head">
+                <span>Education</span>
+                <span>&#8377;800 · 34.8%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 34.8%;"></div>
+              </div>
+            </div>
+            <div class="preview-bar-row">
+              <div class="preview-bar-head">
+                <span>Shopping</span>
+                <span>&#8377;500 · 21.7%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 21.7%;"></div>
+              </div>
+            </div>
+            <div class="preview-bar-row">
+              <div class="preview-bar-head">
+                <span>Food &amp; canteen</span>
+                <span>&#8377;450 · 19.6%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill is-warning" style="width: 19.6%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-score-card">
+            <div>
+              <small style="color: var(--text-muted); display: block;">Budget health score</small>
+              <strong class="tabular-nums" style="font-size: 0.9375rem; font-weight: 500;">86 / 100 · Excellent</strong>
+            </div>
+            <span class="badge badge-success">On track</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Capabilities</span>
+          <h2>Built around student cash flow</h2>
+          <p>Every tool maps to how college students actually receive and spend allowances across a month.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="receipt" aria-hidden="true"></i>
+              <h3>Expense ledger</h3>
+            </div>
+            <p>Log food, transport, hostel, recharge, and education expenses with search, category filters, and sorting.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="gauge" aria-hidden="true"></i>
+              <h3>Monthly budget thresholds</h3>
+            </div>
+            <p>Set separate monthly limits and see clear status shifts at 50%, 80%, 100%, and over-budget levels.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+              <h3>Chart.js analytics</h3>
+            </div>
+            <p>Inspect category shares, six-month comparisons, and daily spending spikes directly from your own entries.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="heart-pulse" aria-hidden="true"></i>
+              <h3>Budget health score</h3>
+            </div>
+            <p>A 100-point formula combining spending pace, remaining budget, category balance, and savings habit.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="target" aria-hidden="true"></i>
+              <h3>Goals and recurring bills</h3>
+            </div>
+            <p>Track savings targets and automate weekly or monthly bills with duplicate-safe occurrence keys.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <i data-lucide="file-bar-chart" aria-hidden="true"></i>
+              <h3>Assistant and reports</h3>
+            </div>
+            <p>Query your real figures with the rule-based assistant, export CSV or JSON backups, and print PDF reports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="section">
+      <div class="container">
+        <div class="benefits-box">
+          <div>
+            <span class="section-kicker">Why SpendWise</span>
+            <h2 style="font-size: 1.75rem; font-weight: 500; margin-bottom: 12px;">Know where your pocket money goes before week four</h2>
+            <p style="color: var(--text-secondary);">
+              Small daily spends on snacks, autos, and subscriptions drain allowances quietly. SpendWise turns raw entries into a clear daily allowance.
+            </p>
+            <ul class="benefits-list">
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Isolated accounts with unique @username handles</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Rule-based spending tips grounded in your real monthly ratios</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Reminders when budgets cross 80% or recurring bills come due</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Runs immediately in local demo mode or syncs via Firebase</span></li>
+            </ul>
+          </div>
+          <div class="card" style="background: var(--bg-card);">
+            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 8px;">Start with local demo or Firebase</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 16px;">
+              Open the pre-seeded student profile to test every calculation immediately, or create a clean account.
+            </p>
+            <a href="login.html?mode=signup" class="btn btn-primary btn-block">Create account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Workflow</span>
+          <h2>How SpendWise works</h2>
+          <p>Four steps to keep your monthly student budget predictable.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Create an account</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem;">Sign up with a unique @username in Firebase Cloud mode or create a local profile.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Set monthly budget</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem;">Enter your monthly spending cap and starting pocket money balance.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Log daily expenses</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem;">Record transactions by category and configure recurring mess or transit rules.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Review and export</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem;">Monitor your Health Score, query the assistant, and export CSV or PDF reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/icons/logo.svg" alt="" width="24" height="24" />
+        <span>SpendWise</span>
+      </div>
+      <p>Smart Money Management for Students · HTML5, CSS3, ES6+ JS, Chart.js &amp; Firebase</p>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html">Log in</a>
+        <a href="login.html?mode=signup">Sign up</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

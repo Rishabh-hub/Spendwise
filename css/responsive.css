@@ -1,0 +1,111 @@
+/* ==========================================================================
+   SpendWise Responsive Rules (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-overview-main,
+  .grid-analytics-main,
+  .assistant-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding: 48px 0 48px;
+  }
+
+  .hero-grid,
+  .benefits-box,
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-showcase {
+    display: none;
+  }
+
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+
+  .kpi-grid,
+  .grid-2,
+  .grid-3,
+  .features-grid,
+  .steps-grid,
+  .form-row,
+  .preview-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .view-container {
+    padding: 16px 16px 40px;
+  }
+
+  .score-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar-filters .form-control {
+    width: 100%;
+  }
+
+  .auth-panel {
+    padding: 20px 16px;
+  }
+
+  .auth-card {
+    padding: 20px 16px;
+  }
+
+  .demo-profile-btn {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .demo-profile-btn > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}

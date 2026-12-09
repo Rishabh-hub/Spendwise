@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function validUsername(uname) {
+      return uname is string && uname.matches('^[a-z0-9_]{3,20}$');
+    }
+
+    // Public username availability check without exposing private user data.
+    // 'get' allows checking usernames/{normalizedUsername}; 'list' is blocked to prevent scraping.
+    match /usernames/{normalizedUsername} {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && validUsername(normalizedUsername)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+        && !exists(/databases/$(database)/documents/usernames/$(normalizedUsername));
+
+      allow update: if false;
+
+      allow delete: if isSignedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // User profile root document
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['name', 'username', 'normalizedUsername', 'email'])
+        && request.resource.data.name is string
+        && validUsername(request.resource.data.normalizedUsername)
+        && request.resource.data.username == request.resource.data.normalizedUsername
+        && request.resource.data.email is string;
+
+      allow update: if isOwner(uid)
+        && request.resource.data.normalizedUsername is string
+        && validUsername(request.resource.data.normalizedUsername);
+
+      allow delete: if isOwner(uid);
+
+      // Private user financial data subcollection:
+      // expenses, budget, goals, recurring, profile, settings
+      match /data/{docId} {
+        allow read, write: if isOwner(uid)
+          && docId in ['expenses', 'budget', 'goals', 'recurring', 'profile', 'settings'];
+      }
+    }
+  }
+}
